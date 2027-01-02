@@ -1,0 +1,123 @@
+Singly linked list:
+class Node{
+    int data;
+    Node next;
+    Node(int data){
+        this.data=data;
+        this.next=null;  }}
+class SinglyLinkedList{
+    Node head=null;
+    void insertAtBeginning(int data){//insert at beginning
+        Node newNode=new Node(data);//data aa node aa convert panna
+        if(head==null){
+            head=newNode;
+            return; }
+        else{
+            newNode.next=head;
+            head=newNode; }  }
+    void insertAtEnd(int data){ //to point the last node
+        Node newNode=new Node(data);
+        if(head==null){
+            head=newNode;
+            return;
+        }else{
+            Node temp=head;
+            while(temp.next!=null){
+                temp=temp.next;  }//it points the last position
+            temp.next=newNode;
+            }  } 
+ void insertAtPosition(int data,int position)//insert at a particular position
+{
+  if(position==1){
+      insertAtBeginning(data);
+      return;}  
+ Node newNode=new Node(data);
+    Node temp=head;
+        for(int i=1;i<position-1 && temp!=null;i++){
+            temp=temp.next;}
+        if(temp==null){
+            System.out.println("Invalid position"); return;}
+        newNode.next=temp.next;
+        temp.next=newNode;}
+    void deleteAtBeginning(){
+        if(head==null){
+            System.out.println("List is empty");
+            return; }
+        if(head.next==null){
+            head=null;
+            return;}
+        head=head.next;}
+    void deleteAtEnd(){
+        if(head==null){
+            System.out.println("list is empty");
+            return;}if(head.next==null){
+                head=null;
+                return;
+            }
+        Node temp=head;
+         while(temp.next.next!=null){//last ku munnadi irukum temp
+         //oru node ku adutha node oda next pakanum 
+                temp=temp.next;  }
+    temp.next=null;}
+    void deleteAtPosition(int position){
+        if(position==1){
+            deleteAtBeginning();
+            return; }
+            Node temp=head;
+        for(int i=1;i<position-1 && temp!=null;i++){
+    temp=temp.next; }
+  if(temp==null || temp.next==null){//range vanthu 5 nu kuduthu node 4 tha 
+    // irukuna last node la  temp irukum so temp.next==null aa nu check pananum
+            System.out.println("Invalid position");
+           }
+        temp.next=temp.next.next;  }
+    void display(){
+        Node temp=head;
+        while(temp.next!=null){
+            System.out.print(temp.data+"--->");
+            temp=temp.next; }
+        System.out.println(temp.data);}
+ int search(int searchData){
+            int position=1;
+            Node temp=head;
+            while(temp!=null){
+                if(temp.data==searchData)
+                return  position;
+                position++;
+                temp=temp.next;
+            }
+            return -1;
+        }
+    boolean contains(int searchData){
+        Node temp=head;
+        while(temp!=null){
+            if(temp.data==searchData) return true;
+            temp=temp.next;
+        }
+        return  false;}
+        int size(){
+        Node temp=head;
+        int count=0;
+        while(temp!=null){
+            count++;
+            temp=temp.next;}
+        return count;
+    }}
+public class Main{
+	public static void main(String[] args) {
+		SinglyLinkedList l=new SinglyLinkedList();
+		l.insertAtBeginning(10);
+		l.insertAtBeginning(20);
+	    l.insertAtEnd(40);
+	    l.insertAtEnd(30);
+	    l.insertAtPosition(5,1);
+	    l.insertAtPosition(70,3);
+	    l.insertAtPosition(100,50);
+	    l.display();
+	    l.deleteAtBeginning();
+	    l.display();
+	    l.deleteAtEnd();
+	    l.display();
+	    l.deleteAtPosition(3);
+	    l.display();
+	    System.out.println(l.search(700));}}
